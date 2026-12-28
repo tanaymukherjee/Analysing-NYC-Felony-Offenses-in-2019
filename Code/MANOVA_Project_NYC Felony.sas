@@ -2,7 +2,7 @@ DATA NYC_Felony;
 INFILE 'MV.DAT';
 INPUT Borough $ Precinct Murder Rape Robbery Assault Burglary Larceny LarcenyOfAutomotives;
 
-PROC GLM;
+PROC GLM ORDER=DATA;
 CLASS Borough;
 MODEL Murder Rape Robbery Assault Burglary Larceny LarcenyOfAutomotives = Borough;
 MANOVA H=Borough/PRINTE PRINTH;
